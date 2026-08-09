@@ -1,5 +1,5 @@
 
-# Initial dev environment setuppp
+# Initial dev environment setupppp
 data "aws_caller_identity" "current" {}
 
 module "vpc" {
