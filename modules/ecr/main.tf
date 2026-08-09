@@ -7,9 +7,10 @@ locals {
   # module (or left behind by a prior partial apply) is adopted as-is rather
   # than recreated, so its images and settings aren't touched.
   new_repositories = setsubtract(
-  toset(var.repositories),
-  toset(coalesce(data.aws_ecr_repositories.existing.names, []))
-   )s.existing.names))
+    toset(var.repositories),
+    toset(coalesce(data.aws_ecr_repositories.existing.names, []))
+  )
+
 
   # Covers every repo in var.repositories, not just the ones this module
   # created, so consumers of repository_urls see pre-existing repos too.
